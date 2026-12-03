@@ -1,0 +1,129 @@
+:root {
+    --color-fondo: #e9edf2;
+    --color-superficie: #ffffff;
+    --color-primario: #3978c5;
+    --color-primario-hover: #2864ad;
+    --color-texto: #253247;
+    --color-secundario: #718096;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.navbar {
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 2px 14px rgba(31, 45, 61, 0.06);
+}
+
+.navbar-brand {
+    color: var(--color-texto);
+    font-weight: 750;
+    letter-spacing: -0.4px;
+}
+
+.navbar-brand span {
+    color: var(--color-primario);
+}
+
+.nav-link {
+    color: #536176;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--color-primario);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--color-primario);
+    --bs-btn-border-color: var(--color-primario);
+    --bs-btn-hover-bg: var(--color-primario-hover);
+    --bs-btn-hover-border-color: var(--color-primario-hover);
+    --bs-btn-active-bg: var(--color-primario-hover);
+    --bs-btn-active-border-color: var(--color-primario-hover);
+    border-radius: 9px;
+    padding: 0.6rem 1.1rem;
+    font-weight: 600;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--color-primario);
+    --bs-btn-border-color: var(--color-primario);
+    --bs-btn-hover-bg: var(--color-primario);
+    --bs-btn-hover-border-color: var(--color-primario);
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+main {
+    flex: 1;
+}
+
+.hero {
+    background: linear-gradient(120deg, #ffffff 0%, #f5f8fc 100%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    padding: clamp(2rem, 5vw, 4rem);
+    box-shadow: 0 8px 28px rgba(31, 45, 61, 0.05);
+}
+
+.hero-label {
+    color: var(--color-primario);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 720px;
+    font-size: clamp(2rem, 5vw, 3.35rem);
+    font-weight: 750;
+    letter-spacing: -1.5px;
+    line-height: 1.12;
+}
+
+.hero p {
+    max-width: 650px;
+    color: var(--color-secundario);
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+.content-card {
+    height: 100%;
+    border: 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(31, 45, 61, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 26px rgba(31, 45, 61, 0.09);
+}
+
+.post-category {
+    color: var(--color-primario);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.post-meta {
+    color: var(--color-secundario);
+    font-size: 0.88rem;
+}
+
+footer {
+    color: var(--color-secundario);
+    font-size: 0.9rem;
+}
