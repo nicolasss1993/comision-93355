@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse, JsonResponse
 from post.models import Post
+from post.forms import PostModelForm
 
 
 def home(request):
@@ -49,6 +50,52 @@ def test(request):
     }
     return JsonResponse(lista)
 
-def post_detail(request, nro_post):
-    post_str = f"El post que queres ver es el nro: {nro_post}"
-    return HttpResponse(post_str)
+def post_detail(request, codigo):
+    post = get_object_or_404(Post, codigo=codigo)
+    return render(request, "post/post_detail.html", {"post": post})
+
+# CRUD
+# C - create
+# R - read
+# U - update
+# D - delete
+
+# Metodos:
+# GET - Pedir informacion
+# POST - Crea informacion en la bd
+# PUT - Modificar
+# Delete - Eliminar, etc.
+
+def crear_post(request):
+    if request.method == "POST":
+        form = PostModelForm(request.POST, request.FILES)
+        if form.is_valid():
+            post = form.save(commit=False)
+            form.save()
+            return redirect("posts")
+    
+    form = PostModelForm()
+    return render(request, "post/post_form.html", {"form": form})
+
+
+def post_eliminar(request, codigo):
+    post = get_object_or_404(Post, codigo=codigo)
+    
+    if request.method == "POST":
+        post.delete()
+        return redirect("posts")
+
+    return render(request, "post/post_confirm_delete.html", {"post": post})
+
+
+def post_editar(request, codigo):
+    post = get_object_or_404(Post, codigo=codigo)
+    
+    if request.method == "POST":
+        form = PostModelForm(request.POST, request.FILES, instance=post)
+        if form.is_valid():
+            form.save()
+            return redirect("posts")
+    
+    form = PostModelForm(instance=post)
+    return render(request, "post/post_form.html", {"form": form})

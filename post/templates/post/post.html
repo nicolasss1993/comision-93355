@@ -41,7 +41,7 @@
                 </div>
 
                 <div class="col-auto">
-                    <a href="" class="btn btn-primary">
+                    <a href="{% url 'crear_post' %}" class="btn btn-primary">
                         + Agregar Post
                     </a>
                 </div>
@@ -100,15 +100,15 @@
                                     <td>
                                         <div class="d-flex justify-content-center gap-1">
 
-                                            <a href="" class="btn btn-sm btn-outline-primary">
+                                            <a href="{% url 'post_detail' post.codigo %}" class="btn btn-sm btn-outline-primary">
                                                 Ver
                                             </a>
 
-                                            <a href="" class="btn btn-sm btn-outline-warning">
+                                            <a href="{% url 'editar_post' post.codigo %}" class="btn btn-sm btn-outline-warning">
                                                 Editar
                                             </a>
 
-                                            <a href="" class="btn btn-sm btn-outline-danger">
+                                            <a href="{% url 'eliminar_post' post.codigo %}" class="btn btn-sm btn-outline-danger">
                                                 Eliminar
                                             </a>
 
@@ -192,15 +192,15 @@
                                     <td>
                                         <div class="d-flex justify-content-center gap-1">
 
-                                            <a href="" class="btn btn-sm btn-outline-primary">
+                                            <a href="{% url 'post_detail' post.codigo %}" class="btn btn-sm btn-outline-primary">
                                                 Ver
                                             </a>
 
-                                            <a href="" class="btn btn-sm btn-outline-warning">
+                                            <a href="{% url 'editar_post' post.codigo %}" class="btn btn-sm btn-outline-warning">
                                                 Editar
                                             </a>
 
-                                            <a href="" class="btn btn-sm btn-outline-danger">
+                                            <a href="{% url 'eliminar_post' post.codigo %}" class="btn btn-sm btn-outline-danger">
                                                 Eliminar
                                             </a>
 

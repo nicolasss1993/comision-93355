@@ -18,6 +18,9 @@ class Post(models.Model): # Nombre de la tabla en la base de datos-
         unique=True,
         default=generar_codigo
     )
+    image = models.ImageField(
+        upload_to="posts/", null=True, blank=True
+    )
 
     def __str__(self):
         return f"Post: {self.titulo} de {self.autor}"

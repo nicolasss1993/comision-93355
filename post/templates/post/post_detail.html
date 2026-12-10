@@ -1,0 +1,182 @@
+{% extends "post/index.html" %}
+
+{% block titulo %}
+<title>Detalle del Post</title>
+{% endblock %}
+
+{% block contenido %}
+
+{% if post %}
+<div class="container py-5">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+        <span class="hero-label">PUBLICACIONES</span>
+        <h1 class="fw-bold mb-1">Detalle del Post</h1>
+        <p class="text-secondary mb-0">
+            Información completa de la publicación seleccionada.
+        </p>
+    </div>
+
+    <!-- Card principal -->
+    <div class="card border-0 shadow-sm rounded-0" style="background-color: #dceeff;">
+
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Título y estado -->
+            <!-- Título, imagen y estado -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Avatar -->
+                    {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.titulo }}" class="rounded-circle shadow-sm"
+                        style="width: 85px; height: 85px; object-fit: cover;">
+                    {% else %}
+                    <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm"
+                        style="width: 85px; height: 85px; background-color: #3978c5; color: white; flex-shrink: 0;">
+                        <span class="fs-2 fw-bold">
+                            {{ post.titulo|first|upper }}
+                        </span>
+                    </div>
+                    {% endif %}
+
+                    <!-- Título -->
+                    <div>
+                        <span class="text-primary fw-bold small text-uppercase">
+                            Título de la publicación
+                        </span>
+
+                        <h2 class="fw-bold mt-1 mb-0">
+                            {{ post.titulo }}
+                        </h2>
+
+                        <small class="text-secondary">
+                            Por {{ post.autor }}
+                        </small>
+                    </div>
+
+                </div>
+
+                <!-- Estado -->
+                {% if post.publicado %}
+                <span class="badge bg-success px-3 py-2 rounded-0">
+                    Publicado
+                </span>
+                {% else %}
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-0">
+                    No publicado
+                </span>
+                {% endif %}
+
+            </div>
+
+            <hr class="border-primary opacity-25">
+
+            <!-- Información general -->
+            <div class="row g-4 mb-4">
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        AUTOR
+                    </label>
+                    <p class="fs-5 fw-semibold mb-0">
+                        {{ post.autor }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        CÓDIGO DE IDENTIFICACIÓN
+                    </label>
+                    <p class="fs-6 fw-semibold mb-0">
+                        {{ post.codigo }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        FECHA DE CREACIÓN
+                    </label>
+                    <p class="fs-6 mb-0">
+                        {{ post.fecha_creacion|date:"d/m/Y" }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        ÚLTIMA MODIFICACIÓN
+                    </label>
+                    <p class="fs-6 mb-0">
+                        {{ post.fecha_modificacion|date:"d/m/Y H:i" }}
+                    </p>
+                </div>
+
+            </div>
+
+            <hr class="border-primary opacity-25">
+
+            <!-- Contenido -->
+            <div class="mb-4">
+
+                <label class="text-secondary small fw-bold mb-2">
+                    CONTENIDO DE LA PUBLICACIÓN
+                </label>
+
+                <div class="bg-white p-4 rounded-0 shadow-sm" style="min-height: 180px;">
+
+                    <p class="mb-0" style="white-space: pre-line; line-height: 1.8;">
+                        {{ post.contenido }}
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 pt-3">
+
+                <a href="{% url 'posts' %}" class="btn btn-outline-primary">
+                    Volver al listado
+                </a>
+
+                <div class="d-flex gap-2">
+
+                    <a href="" class="btn btn-outline-warning">
+                        Editar Post
+                    </a>
+
+                    <a href="" class="btn btn-primary">
+                        Eliminar Post
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% else %}
+
+<!-- Mensaje cuando no existe el Post -->
+<div class="card border-0 shadow-sm rounded-0 text-center p-5" style="background-color: #dceeff;">
+
+    <h4 class="fw-bold text-secondary mb-3">
+        No se encontró el Post
+    </h4>
+
+    <p class="text-secondary mb-4">
+        El post que estás intentando visualizar no existe o no se encuentra disponible.
+    </p>
+
+    <div>
+        <a href="" class="btn btn-primary">
+            Volver al listado
+        </a>
+    </div>
+
+</div>
+{%endif%}
+{% endblock %}
