@@ -4,3 +4,5 @@ archivos_js/
 test.js
 
 .venv/
+
+db.sqlite3
