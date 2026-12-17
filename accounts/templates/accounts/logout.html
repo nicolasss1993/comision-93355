@@ -1,0 +1,47 @@
+{% extends "post/index.html" %}
+
+{% block titulo %}
+    <title>Cerrar sesión</title>
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+
+            <div class="card content-card text-center p-4">
+                <div class="card-body">
+
+                    <div class="mb-3">
+                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center"
+                             style="width: 75px; height: 75px; background-color: #e8f5e9;">
+                            <span class="fs-1 text-success">✓</span>
+                        </div>
+                    </div>
+
+                    <h2 class="fw-bold mb-3">¡Sesión cerrada!</h2>
+
+                    <p class="text-secondary mb-4">
+                        Has cerrado sesión correctamente.
+                        ¡Gracias por visitarnos!
+                    </p>
+
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <a href="{% url 'login' %}" class="btn btn-primary">
+                            Iniciar sesión
+                        </a>
+
+                        <a href="{% url 'principal' %}" class="btn btn-outline-primary">
+                            Volver al inicio
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

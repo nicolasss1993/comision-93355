@@ -1,0 +1,211 @@
+{% extends "post/index.html" %}
+
+{% block titulo %}
+<title>Editar Perfil</title>
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container py-5">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+        <span class="hero-label">MI CUENTA</span>
+        <h1 class="fw-bold mb-1">Editar Perfil</h1>
+        <p class="text-secondary mb-0">
+            Actualizá tu información personal y los datos de tu perfil.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-lg-9">
+
+            <!-- Card principal -->
+            <div class="card border-0 shadow-sm content-card">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <!-- Errores generales -->
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                            <p class="mb-0">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <!-- Avatar -->
+                        <div class="mb-4">
+
+                            <h5 class="fw-bold mb-3">
+                                Foto de perfil
+                            </h5>
+
+                            <div class="d-flex flex-column flex-sm-row align-items-center gap-4">
+
+                                {% if perfil.avatar %}
+                                <img src="{{ perfil.avatar.url }}" alt="Avatar actual" class="rounded-circle shadow-sm"
+                                    style="width: 120px; height: 120px; object-fit: cover;">
+                                {% else %}
+                                <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm"
+                                    style="width: 120px; height: 120px; background-color: #3978c5; color: white;">
+                                    <span class="display-5 fw-bold">
+                                        {{ request.user.username|first|upper }}
+                                    </span>
+                                </div>
+                                {% endif %}
+
+                                <div class="flex-grow-1 w-100">
+
+                                    <label for="{{ form.avatar.id_for_label }}" class="form-label fw-semibold">
+                                        Seleccionar nueva imagen
+                                    </label>
+
+                                    {{ form.avatar }}
+
+                                    {% if form.avatar.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ form.avatar.errors.0 }}
+                                    </div>
+                                    {% endif %}
+
+                                    <div class="form-text">
+                                        Seleccioná una imagen para actualizar tu avatar.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+                        <div class="mb-4">
+
+                            <label for="{{ form.first_name.id_for_label }}" class="form-label fw-semibold">
+                                Nombre
+                            </label>
+
+                            <input type="text" name="{{ form.first_name.name }}" id="{{ form.first_name.id_for_label }}"
+                                class="form-control {% if form.first_name.errors %}is-invalid{% endif %}"
+                                value="{{ form.first_name.value|default:'' }}" placeholder="Ingresá tu nombre">
+
+                            {% if form.first_name.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.first_name.errors.0 }}
+                            </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- Apellido -->
+                        <div class="mb-4">
+
+                            <label for="{{ form.last_name.id_for_label }}" class="form-label fw-semibold">
+                                Apellido
+                            </label>
+
+                            <input type="text" name="{{ form.last_name.name }}" id="{{ form.last_name.id_for_label }}"
+                                class="form-control {% if form.last_name.errors %}is-invalid{% endif %}"
+                                value="{{ form.last_name.value|default:'' }}" placeholder="Ingresá tu apellido">
+
+                            {% if form.last_name.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.last_name.errors.0 }}
+                            </div>
+                            {% endif %}
+
+                        </div>
+                        <!-- Nacionalidad -->
+                        <div class="mb-4">
+
+                            <label for="{{ form.nacionalidad.id_for_label }}" class="form-label fw-semibold">
+                                Nacionalidad
+                            </label>
+
+                            <input type="text" name="{{ form.nacionalidad.name }}"
+                                id="{{ form.nacionalidad.id_for_label }}"
+                                class="form-control {% if form.nacionalidad.errors %}is-invalid{% endif %}"
+                                value="{{ form.nacionalidad.value|default:'' }}" placeholder="Ejemplo: Argentina">
+
+                            {% if form.nacionalidad.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.nacionalidad.errors.0 }}
+                            </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- Biografía -->
+                        <div class="mb-4">
+
+                            <label for="{{ form.biografia.id_for_label }}" class="form-label fw-semibold">
+                                Biografía
+                            </label>
+
+                            <textarea name="{{ form.biografia.name }}" id="{{ form.biografia.id_for_label }}"
+                                class="form-control {% if form.biografia.errors %}is-invalid{% endif %}" rows="5"
+                                maxlength="700"
+                                placeholder="Contanos un poco sobre vos...">{{ form.biografia.value|default:'' }}</textarea>
+
+                            {% if form.biografia.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.biografia.errors.0 }}
+                            </div>
+                            {% endif %}
+
+                            <div class="form-text">
+                                Máximo 700 caracteres.
+                            </div>
+
+                        </div>
+
+                        <!-- Sitio web -->
+                        <div class="mb-4">
+
+                            <label for="{{ form.link_web.id_for_label }}" class="form-label fw-semibold">
+                                Sitio web
+                            </label>
+
+                            <input type="url" name="{{ form.link_web.name }}" id="{{ form.link_web.id_for_label }}"
+                                class="form-control {% if form.link_web.errors %}is-invalid{% endif %}"
+                                value="{{ form.link_web.value|default:'' }}" placeholder="https://www.ejemplo.com">
+
+                            {% if form.link_web.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.link_web.errors.0 }}
+                            </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 pt-3">
+
+                            <a href="{% url 'perfil' %}" class="btn btn-outline-primary">
+                                Cancelar
+                            </a>
+
+                            <button type="submit" class="btn btn-primary">
+                                Guardar cambios
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

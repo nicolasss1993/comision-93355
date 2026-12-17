@@ -1,0 +1,249 @@
+{% extends "post/index.html" %}
+
+{% block titulo %}
+    <title>Mi Perfil</title>
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container py-5">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+        <span class="hero-label">MI CUENTA</span>
+        <h1 class="fw-bold mb-1">Mi Perfil</h1>
+        <p class="text-secondary mb-0">
+            Información personal y detalles de tu cuenta.
+        </p>
+    </div>
+
+    <!-- Presentación del usuario -->
+    <div class="card border-0 shadow-sm content-card mb-4">
+
+        <div class="card-body p-4 p-md-5">
+
+            <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+
+                <!-- Avatar -->
+                <div>
+                    {% if perfil.avatar %}
+                        <img
+                            src="{{ perfil.avatar.url }}"
+                            alt="Avatar de {{ perfil.user.username }}"
+                            class="rounded-circle shadow-sm"
+                            style="width: 130px; height: 130px; object-fit: cover;"
+                        >
+                    {% else %}
+                        <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm"
+                             style="width: 130px; height: 130px; background-color: #3978c5; color: white;">
+                            <span class="display-4 fw-bold">
+                                {{ perfil.user.username|first|upper }}
+                            </span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Nombre y usuario -->
+                <div class="text-center text-md-start flex-grow-1">
+
+                    <span class="hero-label">PERFIL DE USUARIO</span>
+
+                    <h2 class="fw-bold mt-1 mb-1">
+                        {{ perfil.user.first_name }}
+                        {{ perfil.user.last_name }}
+                    </h2>
+
+                    <p class="text-secondary mb-2">
+                        @{{ perfil.user.username }}
+                    </p>
+
+                    {% if perfil.user.is_active %}
+                        <span class="badge bg-success rounded-0 px-3 py-2">
+                            Cuenta activa
+                        </span>
+                    {% else %}
+                        <span class="badge bg-danger rounded-0 px-3 py-2">
+                            Cuenta inactiva
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Información personal -->
+    <div class="card border-0 shadow-sm content-card mb-4">
+
+        <div class="card-body p-4 p-md-5">
+
+            <h4 class="fw-bold mb-4">
+                Información personal
+            </h4>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        NOMBRE
+                    </label>
+                    <p class="fs-5 mb-0">
+                        {{ perfil.user.first_name|default:"No especificado" }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        APELLIDO
+                    </label>
+                    <p class="fs-5 mb-0">
+                        {{ perfil.user.last_name|default:"No especificado" }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        CORREO ELECTRÓNICO
+                    </label>
+                    <p class="fs-6 mb-0">
+                        {{ perfil.user.email }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        NACIONALIDAD
+                    </label>
+                    <p class="fs-6 mb-0">
+                        {{ perfil.nacionalidad|default:"No especificada" }}
+                    </p>
+                </div>
+
+                <div class="col-12">
+                    <label class="text-secondary small fw-bold">
+                        BIOGRAFÍA
+                    </label>
+
+                    <div class="bg-light p-3 rounded-0">
+                        <p class="mb-0" style="white-space: pre-line; line-height: 1.7;">
+                            {{ perfil.biografia|default:"El usuario todavía no agregó una biografía." }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label class="text-secondary small fw-bold">
+                        SITIO WEB
+                    </label>
+
+                    {% if perfil.link_web %}
+                        <p class="mb-0">
+                            <a href="{{ perfil.link_web }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="text-primary text-decoration-none">
+                                {{ perfil.link_web }}
+                            </a>
+                        </p>
+                    {% else %}
+                        <p class="text-secondary mb-0">
+                            No se especificó un sitio web.
+                        </p>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Información de la cuenta -->
+    <div class="card border-0 shadow-sm content-card mb-4">
+
+        <div class="card-body p-4 p-md-5">
+
+            <h4 class="fw-bold mb-4">
+                Información de la cuenta
+            </h4>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        NOMBRE DE USUARIO
+                    </label>
+                    <p class="fs-6 mb-0">
+                        {{ perfil.user.username }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        FECHA DE REGISTRO
+                    </label>
+                    <p class="fs-6 mb-0">
+                        {{ perfil.user.date_joined|date:"d/m/Y H:i" }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        ÚLTIMO INICIO DE SESIÓN
+                    </label>
+                    <p class="fs-6 mb-0">
+                        {% if perfil.user.last_login %}
+                            {{ perfil.user.last_login|date:"d/m/Y H:i" }}
+                        {% else %}
+                            Nunca inició sesión.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-secondary small fw-bold">
+                        PERMISOS DE ADMINISTRADOR
+                    </label>
+                    <p class="fs-6 mb-0">
+                        {% if perfil.user.is_superuser %}
+                            <span class="badge bg-primary rounded-0">
+                                Superusuario
+                            </span>
+                        {% elif perfil.user.is_staff %}
+                            <span class="badge bg-info text-dark rounded-0">
+                                Staff
+                            </span>
+                        {% else %}
+                            <span class="badge bg-secondary rounded-0">
+                                Usuario estándar
+                            </span>
+                        {% endif %}
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Acciones -->
+    <div class="d-flex flex-column flex-sm-row justify-content-between gap-2">
+
+        <a href="{% url 'principal' %}" class="btn btn-outline-primary">
+            Volver al inicio
+        </a>
+
+        <a href="{% url 'password_change' %}" class="btn btn-primary">
+            Cambiar password
+        </a>
+
+        <a href="{% url 'editar_perfil' %}" class="btn btn-primary">
+            Editar mi perfil
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -2,10 +2,12 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse, JsonResponse
 from post.models import Post
 from post.forms import PostModelForm
+from django.contrib.auth.decorators import login_required
 
 
 def home(request):
     return render(request, "post/index.html")
+
 
 def post(request): # Vistas Basadas en Funciones.
     # post_list = [
@@ -50,6 +52,7 @@ def test(request):
     }
     return JsonResponse(lista)
 
+@login_required
 def post_detail(request, codigo):
     post = get_object_or_404(Post, codigo=codigo)
     return render(request, "post/post_detail.html", {"post": post})
@@ -65,7 +68,7 @@ def post_detail(request, codigo):
 # POST - Crea informacion en la bd
 # PUT - Modificar
 # Delete - Eliminar, etc.
-
+@login_required
 def crear_post(request):
     if request.method == "POST":
         form = PostModelForm(request.POST, request.FILES)
@@ -77,7 +80,7 @@ def crear_post(request):
     form = PostModelForm()
     return render(request, "post/post_form.html", {"form": form})
 
-
+@login_required
 def post_eliminar(request, codigo):
     post = get_object_or_404(Post, codigo=codigo)
     
@@ -87,7 +90,7 @@ def post_eliminar(request, codigo):
 
     return render(request, "post/post_confirm_delete.html", {"post": post})
 
-
+@login_required
 def post_editar(request, codigo):
     post = get_object_or_404(Post, codigo=codigo)
     
